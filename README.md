@@ -94,16 +94,32 @@ returnDays: 7,                 // 반품 가능 기간
 
 ## 3. 수정한 내용을 사이트에 반영하기 (재배포)
 
-GitHub에서 `products.js`를 직접 수정하거나, 아래 방법으로 올리면 1~2분 안에 라이브 사이트에 반영됩니다.
+이 저장소는 브랜치가 두 개예요.
+
+- **`main`** — 원본(작업용) 브랜치
+- **`gh-pages`** — 실제로 인터넷에 보이는 **배포용** 브랜치 (GitHub Pages가 이 브랜치를 보고 사이트를 띄워요)
+
+그래서 수정한 내용을 사이트에 반영하려면 **두 브랜치에 모두** 올려야 해요.
+
+### 방법 A. 내 컴퓨터(또는 Pickle)에서 수정했을 때
 
 ```bash
 cd daily-pick-shop
 git add .
 git commit -m "상품 정보 수정"
-git push
+git push origin main
+git push origin main:gh-pages
 ```
 
-(깃허브 웹사이트에서 저장소 → `products.js` → 연필 아이콘 → 수정 → Commit changes 로도 가능해요.)
+→ 1~2분 안에 라이브 사이트에 반영됩니다.
+
+### 방법 B. 깃허브 웹사이트에서 직접 수정할 때 (제일 쉬움)
+
+1. GitHub 저장소 페이지에서 왼쪽 위 브랜치 이름(`main`)을 눌러 **`gh-pages`** 로 바꿉니다.
+2. `products.js` → 오른쪽 위 연필 아이콘 → 내용 수정 → **Commit changes**.
+3. (원한다면) 같은 방법으로 브랜치를 `main`으로 바꿔 한 번 더 수정해 두면 두 브랜치가 똑같아집니다.
+
+> 💡 `gh-pages` 브랜치만 고쳐도 사이트에는 바로 반영돼요. `main`은 나중에 Pages 설정을 `main`으로 바꿀 때를 위한 원본이에요.
 
 ---
 
@@ -142,5 +158,7 @@ git push
 ## 6. GitHub Pages 설정 (참고)
 
 - 저장소: `s04h10-blip/daily-pick-shop` (public)
-- Pages: `main` 브랜치 `/ (root)` → 배포 URL `https://s04h10-blip.github.io/daily-pick-shop/`
+- Pages: **`gh-pages` 브랜치 `/ (root)`** → 배포 URL `https://s04h10-blip.github.io/daily-pick-shop/`
+  (저장소를 만들 때 Pickle의 GitHub 연결 권한으로는 Pages 설정 변경이 막혀 있어서, `gh-pages` 브랜치를 올리는 방식으로 자동 활성화했어요. `main` 브랜치에도 같은 파일이 들어 있어요.)
+- 나중에 배포 브랜치를 `main`으로 바꾸고 싶다면: 저장소 **Settings → Pages → Build and deployment → Branch**에서 `main` / `/ (root)`를 선택하고 **Save**. 그다음 `gh-pages` 브랜치는 지워도 됩니다.
 - 기존 가계부 앱 저장소(`s04h10-blip/fluffy-octo-rotary-phone`)와는 **완전히 별개의 새 저장소**입니다.

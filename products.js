@@ -1,5 +1,5 @@
 /* =====================================================================
-   하루픽 마켓 (HARUPICK) — 생필품 최저가·가성비 쇼핑몰 상품 데이터 & 설정
+   행쇼매 (HSM1004) — 생필품 최저가·가성비 쇼핑몰 상품 데이터 & 설정
    ---------------------------------------------------------------------
    ▶ 쇼핑몰 이름·배송비·상품·가격·이미지·스마트스토어 주소는
      이 파일 하나만 고치면 사이트에 바로 반영돼요.
@@ -9,7 +9,7 @@
    ■ 상품 하나의 구성
      id            : 상품 고유 코드 (영문·숫자·하이픈, 겹치지 않게)
      name          : 상품 이름
-     category      : 카테고리 (아래 HARUPICK_CATEGORIES 중 하나와 똑같이)
+     category      : 카테고리 (아래 HSM_CATEGORIES 중 하나와 똑같이)
      tag           : "BEST" | "NEW" | "특가" | "" (작은 표시용 뱃지)
      valueBadge    : "최저가 픽" | "가성비 특가" (가격 대비 추천 뱃지)
      summary       : 상품 카드에 보이는 한 줄 소개
@@ -26,16 +26,25 @@
      description   : 상세 화면의 본문 설명
      image         : 대표 이미지 경로 (assets/ 폴더 안의 파일)
      storeUrl      : 스마트스토어(또는 최저가 비교) 상품 주소.
-                     비워두면( "" ) 데모 안내가 뜨고,
+                     비워두면( "" ) 스마트스토어 상품 등록 안내가 뜨고,
                      실제 주소를 넣으면 '스마트스토어에서 구매하기'
                      버튼이 그 주소로 바로 연결돼요!
-                     예) "https://smartstore.naver.com/내스토어/products/1234567890"
+                     예) "https://smartstore.naver.com/hsm1004/products/1234567890"
 ===================================================================== */
 
-window.HARUPICK_CONFIG = {
-  brandName: "하루픽 마켓",
-  brandEn: "HARUPICK",
+/* 행쇼매 네이버 스마트스토어 대표 주소 (스토어명: hsm1004)
+   헤더·히어로·푸터·주문서 미리보기·구매 안내의
+   '행쇼매 스마트스토어 바로가기' 버튼이 모두 이 주소로 열려요. */
+window.STORE_CONFIG = {
+  storeName: "행쇼매",
+  storeUrl: "https://smartstore.naver.com/hsm1004"
+};
+
+window.HSM_CONFIG = {
+  brandName: "행쇼매",
+  brandEn: "HSM1004",
   tagline: "오늘의 최저가 · 가성비 생활픽",
+  storeUrl: window.STORE_CONFIG.storeUrl,
 
   // 알뜰 기준: 20,000원 이상 구매하면 배송비 무료 (금액 바꾸려면 숫자만 수정)
   freeShippingThreshold: 20000,
@@ -48,9 +57,9 @@ window.HARUPICK_CONFIG = {
 };
 
 /* 카테고리 탭에 보이는 순서 (상품에 없는 카테고리는 자동으로 숨겨져요) */
-window.HARUPICK_CATEGORIES = ["제지·위생", "세탁·주방", "욕실·구강", "음료·생활"];
+window.HSM_CATEGORIES = ["제지·위생", "세탁·주방", "욕실·구강", "음료·생활"];
 
-window.HARUPICK_PRODUCTS = [
+window.HSM_PRODUCTS = [
   /* ───────────────────────── 1. 3겹 천연펄프 롤화장지 30m × 30롤 ───────────────────────── */
   {
     id: "toiletpaper-30",

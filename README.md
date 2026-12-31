@@ -1,9 +1,10 @@
-# 하루픽 마켓 (HARUPICK) — 생필품 최저가·가성비 쇼핑몰
+# 행쇼매 (HSM1004) — 생필품 최저가·가성비 쇼핑몰
 
 > 오늘의 최저가 · 가성비 생활픽. 매일 쓰는 생필품(휴지·물티슈·세제·치약·생수)을 단가와 배송비까지 비교해 담는 무료 웹 쇼핑몰입니다.
 
 - **라이브 주소**: https://s04h10-blip.github.io/daily-pick-shop/
 - **저장소**: https://github.com/s04h10-blip/daily-pick-shop
+- **스마트스토어**: https://smartstore.naver.com/hsm1004 (스토어명 **행쇼매** · `hsm1004`) — 헤더·히어로·푸터·주문서 미리보기·구매 안내의 ‘행쇼매 스마트스토어 바로가기’ 버튼이 이 주소로 열려요.
 - **기술**: 순수 HTML + CSS + Vanilla JS (빌드 없음 · GitHub Pages 무료 호스팅)
 - **중요**: 이 사이트는 **샘플 상품·데모 가격**으로 구성된 데모 쇼핑몰입니다. 실제 결제는 일어나지 않으며, 표시 가격은 실제 시세와 다를 수 있어요. 외부 쇼핑몰의 최저가를 자동으로 검증하지 않습니다.
 
@@ -17,22 +18,22 @@ daily-pick-shop/
 ├── style.css           ← 디자인 (모바일 퍼스트, PC 4열 그리드)
 ├── products.js         ← ★ 상품 8종·가격·옵션·이미지·스토어 URL·배송 설정 (여기만 고치면 됨!)
 ├── app.js              ← 기능 (필터·검색·정렬·상세·장바구니·마진 계산기)
-├── assets/             ← 상품 대표 이미지 8장 (product-01 ~ 08)
+├── assets/             ← 상품 대표 이미지 8장 (product-01 ~ 08) + 브랜드 로고 (brand-logo.png)
 └── README.md           ← 이 안내서
 ```
 
 ---
 
-## 2. 사업자등록 후 — 실제 상품으로 바꾸는 방법 (초간단)
+## 2. 실제 상품으로 바꾸는 방법 (초간단)
 
 ### ① 스마트스토어에 상품 등록하기
-1. 네이버 스마트스토어센터에서 사업자등록 후 스토어를 개설합니다.
+1. 행쇼매 네이버 스마트스토어(https://smartstore.naver.com/hsm1004)에 상품을 등록합니다.
 2. 위탁판매(도매꾹·도매창고 등)나 직접 판매할 생필품을 스마트스토어에 등록합니다.
 3. 등록한 상품 페이지의 **주소(URL)**를 복사합니다.
-   예: `https://smartstore.naver.com/내스토어/products/1234567890`
+   예: `https://smartstore.naver.com/hsm1004/products/1234567890`
 
 ### ② `products.js` 열어서 고치기 (메모장으로 열면 됩니다)
-`products.js` 안에 `window.HARUPICK_PRODUCTS = [ ... ]` 배열이 있고, 상품 8개가 들어 있어요.
+`products.js` 안에 `window.HSM_PRODUCTS = [ ... ]` 배열이 있고, 상품 8개가 들어 있어요.
 상품 하나만 예시로 보면:
 
 ```js
@@ -71,14 +72,14 @@ daily-pick-shop/
 - 추천: 정사각형(1:1), 800×800픽셀 이상, 용량 200KB 이하(JPG).
 
 ### ④ 데모 표시 끄기
-`products.js` 맨 위 `HARUPICK_CONFIG`에서:
+`products.js` 맨 위 `HSM_CONFIG`에서:
 
 ```js
 demo: false   // ← 실제 상품 URL을 모두 연결한 뒤 false로 바꾸면 '샘플·데모' 안내가 사라져요
 ```
 
 ### ⑤ 배송비·무료배송 기준 바꾸기
-`HARUPICK_CONFIG`에서:
+`HSM_CONFIG`에서:
 
 ```js
 freeShippingThreshold: 20000,  // 이 금액 이상 구매 시 무료배송 (지금은 2만원)
@@ -87,8 +88,20 @@ returnDays: 7,                 // 반품 가능 기간
 ```
 
 ### ⑥ 카테고리 바꾸기
-`HARUPICK_CATEGORIES = ["제지·위생", "세탁·주방", "욕실·구강", "음료·생활"]`
+`HSM_CATEGORIES = ["제지·위생", "세탁·주방", "욕실·구강", "음료·생활"]`
 → 여기 목록과 상품의 `category` 값만 바꾸면 카테고리 탭이 자동으로 바뀝니다.
+
+### ⑦ 스마트스토어 대표 주소 바꾸기
+`products.js` 맨 위의 `STORE_CONFIG`에서:
+
+```js
+window.STORE_CONFIG = {
+  storeName: "행쇼매",
+  storeUrl: "https://smartstore.naver.com/hsm1004"
+};
+```
+
+`storeUrl` 하나만 바꾸면 헤더·히어로·푸터·주문서 미리보기·구매 안내의 ‘행쇼매 스마트스토어 바로가기’ 버튼이 모두 그 주소로 열려요. 상품별 구매 버튼은 각 상품의 `storeUrl`(예: `https://smartstore.naver.com/hsm1004/products/1234567890`)을 넣으면 그 상품 주소로 바로 연결됩니다.
 
 ---
 

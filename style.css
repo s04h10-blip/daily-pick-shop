@@ -1,5 +1,5 @@
 /* =====================================================================
-   하루픽 마켓 (HARUPICK) — style.css
+   행쇼매 (HSM1004) — style.css
    모바일 퍼스트 · 생필품 최저가·가성비 쇼핑몰 스타일
 ===================================================================== */
 
@@ -93,9 +93,11 @@ img { max-width: 100%; display: block; }
 .header-inner { display: flex; align-items: center; gap: 10px; height: 60px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; margin-right: auto; }
 .brand-mark {
-  width: 36px; height: 36px; border-radius: 12px; background: var(--primary); color: #fff;
-  display: grid; place-items: center; flex: none; box-shadow: 0 6px 14px rgba(46, 107, 87, 0.28);
+  width: 40px; height: 40px; border-radius: 50%; background: transparent; flex: none;
+  display: grid; place-items: center; overflow: hidden;
+  box-shadow: 0 4px 10px rgba(46, 107, 87, 0.22);
 }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
 .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.04em; }
 .brand-sub { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--muted); margin-top: 4px; }
@@ -105,6 +107,10 @@ img { max-width: 100%; display: block; }
   font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; transition: background .15s, color .15s;
 }
 .header-link:hover { background: var(--surface-2); color: var(--primary); }
+.header-store-link {
+  display: inline-flex; align-items: center; gap: 3px; color: var(--primary); font-weight: 800;
+  white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px;
+}
 .header-actions { display: flex; align-items: center; gap: 2px; }
 .icon-btn {
   position: relative; width: 42px; height: 42px; border-radius: 50%; border: none; background: transparent;
@@ -165,6 +171,14 @@ img { max-width: 100%; display: block; }
 .hero-title em { font-style: normal; color: var(--accent); }
 .hero-desc { margin-top: 11px; font-size: 14px; line-height: 1.65; color: var(--ink-2); max-width: 48ch; }
 .hero-cta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-store-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+  padding: 8px 13px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line-strong);
+  font-size: 12.5px; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; line-height: 1.2;
+  transition: border-color .15s, background .15s;
+}
+.hero-store-link:hover { border-color: var(--primary); background: var(--primary-soft); }
+.hero-store-link svg { flex: none; }
 .hero-note {
   margin-top: 13px; display: flex; align-items: flex-start; gap: 7px;
   font-size: 12px; line-height: 1.5; color: var(--muted); font-weight: 600;
@@ -310,9 +324,9 @@ img { max-width: 100%; display: block; }
 .price-rate { font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: -0.03em; }
 .price-sale strong { font-size: 16.5px; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); }
 .card-compare {
-  margin-top: 2px; padding: 4px 6px; border-radius: 8px; background: var(--primary-soft);
-  color: var(--primary-dark); font-size: 10.5px; font-weight: 700; line-height: 1.42;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  margin-top: 2px; padding: 5px 7px; border-radius: 8px; background: var(--primary-soft);
+  color: var(--primary-dark); font-size: 10.5px; font-weight: 700; line-height: 1.45;
+  word-break: keep-all; overflow-wrap: anywhere;
 }
 .card-unit {
   display: flex; align-items: flex-start; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--ink-2); line-height: 1.4;
@@ -359,6 +373,8 @@ img { max-width: 100%; display: block; }
   cursor: pointer; text-underline-offset: 4px;
 }
 .text-link:hover { color: #fff; text-decoration: underline; }
+.text-link-store { color: #fff; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.footer-brand b { color: rgba(255, 255, 255, 0.9); font-weight: 800; }
 .footer-note { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 13px; font-size: 11.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.5); }
 .footer-copy { font-size: 11px; color: rgba(255, 255, 255, 0.34); }
 
@@ -597,6 +613,15 @@ img { max-width: 100%; display: block; }
 .info-status { margin-top: 12px; padding: 9px 12px; border-radius: 11px; background: var(--primary-soft); color: var(--primary-dark); font-size: 12.5px; font-weight: 800; }
 .info-actions { display: flex; gap: 8px; margin-top: 17px; }
 .info-actions .btn { flex: 1; height: 46px; font-size: 14px; }
+.info-actions-stack { flex-direction: column; }
+.info-actions-stack .btn { flex: none; width: 100%; }
+.info-actions .btn, .checkout-actions .btn { text-decoration: none; }
+.info-content code, .checkout-notice code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em;
+  padding: 1px 5px; border-radius: 5px; background: rgba(46, 107, 87, 0.1); color: var(--primary-dark);
+  white-space: nowrap; word-break: normal;
+}
+.checkout-notice.demo code { background: rgba(122, 90, 28, 0.12); color: #6b4d15; }
 
 /* Margin calculator */
 .margin-modal { width: min(560px, 100%); padding: 24px 18px 22px; }

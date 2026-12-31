@@ -1,5 +1,5 @@
 /* =====================================================================
-   하루픽 마켓 (HARUPICK) — app.js
+   행쇼매 (HSM1004) — app.js
    순수 Vanilla JS · 빌드 없음 · GitHub Pages에서 바로 동작
    상품 데이터는 products.js 에서 수정하세요.
 ===================================================================== */
@@ -7,18 +7,20 @@
   "use strict";
 
   /* ───────────── Config & data ───────────── */
-  var CFG = window.HARUPICK_CONFIG || {};
-  var CATEGORIES = window.HARUPICK_CATEGORIES || [];
-  var PRODUCTS = (window.HARUPICK_PRODUCTS || []).map(function (p, i) {
+  var CFG = window.HSM_CONFIG || {};
+  var CATEGORIES = window.HSM_CATEGORIES || [];
+  var PRODUCTS = (window.HSM_PRODUCTS || []).map(function (p, i) {
     p._index = i;
     return p;
   });
+  var STORE = window.STORE_CONFIG || {};
+  var STORE_URL = String(CFG.storeUrl || STORE.storeUrl || "").trim();
 
   var FREE_SHIP = Number(CFG.freeShippingThreshold) || 20000;
   var SHIP_FEE = CFG.defaultShippingFee == null ? 3000 : Number(CFG.defaultShippingFee);
   var RETURN_DAYS = Number(CFG.returnDays) || 7;
   var DEMO = CFG.demo !== false;
-  var CART_KEY = "harupick_cart_v1";
+  var CART_KEY = "hsm_cart_v1";
 
   var QUICK_FILTERS = [
     { id: "budget", icon: "💸", label: "1만원대 이하", test: function (p) { return p.price <= 10000; } },
@@ -56,6 +58,15 @@
   function isFreeShipping(p) { return p.freeShipping === true || p.price >= FREE_SHIP; }
   function hasStore(p) {
     return typeof p.storeUrl === "string" && /^https?:\/\//i.test(p.storeUrl.trim()) && p.storeUrl.trim() !== "#demo";
+  }
+  /* 행쇼매 스마트스토어 대표 주소(STORE_CONFIG.storeUrl)로 여는 바로가기 링크 */
+  function storeLinkHTML(label, cls) {
+    if (!/^https?:\/\//i.test(STORE_URL)) return "";
+    return '<a class="' + (cls || "btn btn-primary") + '" href="' + esc(STORE_URL) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(label || "행쇼매 스마트스토어 바로가기") + ' <span aria-hidden="true">↗</span></a>';
+  }
+  function storeUrlText() {
+    return STORE_URL.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
   }
   function shipBadgeHTML(p) {
     if (isFreeShipping(p)) return '<span class="ship-badge free">✓ 배송비 포함 · 무료배송</span>';
@@ -466,17 +477,14 @@
     guideContext = product ? { productId: product.id, optionIndex: detailState.optionIndex, qty: detailState.qty } : null;
     wrap.innerHTML =
       '<div class="info-icon" aria-hidden="true">🛒</div>' +
-      '<h2 id="infoTitle">스마트스토어 연동 준비 중이에요</h2>' +
-      '<p>' + (product ? "<strong>" + esc(product.name) + "</strong>은(는) " : "") + '아직 샘플 상품이에요. 판매자가 스마트스토어에 상품을 등록하고 주소를 연결하면, 이 버튼으로 바로 스마트스토어 구매 페이지가 열려요.</p>' +
-      '<ol class="guide-steps">' +
-        "<li>사업자등록 후 네이버 스마트스토어에 상품을 등록해요.</li>" +
-        "<li>products.js의 <b>storeUrl</b>에 상품 주소를 붙여넣어요.</li>" +
-        "<li>깃허브에 다시 배포하면 버튼이 실제 결제 페이지로 연결돼요.</li>" +
-      "</ol>" +
-      '<p class="guide-note">이 쇼핑몰은 샘플 상품·데모 가격으로 구성된 미리보기용 데모예요. 실제 결제·배송은 이루어지지 않고, 표시된 가격은 실제 시세와 다를 수 있어요.</p>' +
-      '<div class="info-actions">' +
+      '<h2 id="infoTitle">스마트스토어 상품 등록 준비 중이에요</h2>' +
+      '<p>' + (product ? "<strong>" + esc(product.name) + "</strong>은(는) " : "") + '아직 샘플 상품이에요. 상품 1개 이상 등록 후 <code>' + esc(storeUrlText()) + '</code> 주소가 활성화됩니다. 실제 상품별 URL이 생기면 <code>products.js</code>에 넣어 주세요.</p>' +
+      '<p>지금은 아래 버튼으로 <strong>행쇼매 스마트스토어</strong>를 먼저 둘러볼 수 있어요. 이 상품의 ‘스마트스토어에서 구매하기’ 버튼은 상품별 주소가 연결되면 실제 구매 페이지로 열려요.</p>' +
+      '<p class="guide-note">이 쇼핑몰은 샘플 상품·데모 가격으로 구성된 미리보기용 데모예요. 실제 결제·배송은 스마트스토어에서 이루어지며, 표시된 가격은 실제 시세와 다를 수 있어요.</p>' +
+      '<div class="info-actions info-actions-stack">' +
+        storeLinkHTML("행쇼매 스마트스토어 바로가기", "btn btn-primary") +
         (product ? '<button type="button" class="btn btn-outline" id="guideAddCart">장바구니에 담기</button>' : "") +
-        '<button type="button" class="btn btn-primary" data-close="infoOverlay">확인</button>' +
+        '<button type="button" class="btn btn-ghost" data-close="infoOverlay">확인</button>' +
       "</div>";
     openOverlay("infoOverlay", ".info-modal");
   }
@@ -502,15 +510,18 @@
       wrap.innerHTML =
         '<div class="info-icon" aria-hidden="true">🔗</div>' +
         '<h2 id="infoTitle">스마트스토어 연동 안내</h2>' +
-        '<p>하루픽 마켓은 지금 <strong>샘플 상품·데모 가격</strong>으로 미리 보는 데모 쇼핑몰이에요. 실제 판매를 시작하려면 스마트스토어(또는 위탁판매·최저가 비교) 상품 주소를 연결하면 돼요.</p>' +
+        '<p>행쇼매는 지금 <strong>샘플 상품·데모 가격</strong>으로 미리 보는 데모 쇼핑몰이에요. 네이버 스마트스토어 <strong>' + esc(storeUrlText()) + '</strong>가 연결돼 있고, 상품별 주소를 연결하면 ‘스마트스토어에서 구매하기’ 버튼이 실제 결제 페이지로 열려요.</p>' +
         '<ol class="guide-steps">' +
-          "<li>사업자등록 후 네이버 스마트스토어에 상품을 등록해요.</li>" +
+          "<li>네이버 스마트스토어(hsm1004)에 상품을 등록해요.</li>" +
           "<li>products.js의 각 상품 <b>storeUrl</b>에 상품 주소를 붙여넣어요.</li>" +
           "<li>깃허브에 다시 올리면(커밋·푸시) 1~2분 안에 ‘스마트스토어에서 구매하기’ 버튼이 실제 결제 페이지로 연결돼요.</li>" +
         "</ol>" +
-        '<p class="info-status">현재 연결된 상품: ' + linked + " / " + PRODUCTS.length + "개</p>" +
+        '<p class="info-status">현재 연결된 상품: ' + linked + " / " + PRODUCTS.length + "개 · 스토어 바로가기: " + esc(storeUrlText()) + "</p>" +
         '<p class="guide-note">실제 가격·단가·할인 문구도 products.js에서 실제 시세로 바꿔 주세요. 이 사이트는 외부 쇼핑몰의 최저가를 직접 검증하지 않으며, 표시된 가격은 모두 샘플(데모) 가격이에요.</p>' +
-        '<div class="info-actions"><button type="button" class="btn btn-primary" data-close="infoOverlay">확인</button></div>';
+        '<div class="info-actions info-actions-stack">' +
+          storeLinkHTML("행쇼매 스마트스토어 바로가기", "btn btn-primary") +
+          '<button type="button" class="btn btn-ghost" data-close="infoOverlay">확인</button>' +
+        "</div>";
     }
     openOverlay("infoOverlay", ".info-modal");
   }
@@ -609,19 +620,21 @@
           label += " · " + names[0] + (names.length > 1 ? " 외 " + (names.length - 1) + "개" : "");
         }
         return '<a class="btn btn-primary btn-block" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + " →</a>";
-      }).join("") + '<button type="button" class="btn btn-ghost btn-block" data-close="checkoutOverlay">장바구니로 돌아가기</button>';
+      }).join("") + storeLinkHTML("행쇼매 스마트스토어 바로가기", "btn btn-outline btn-block") +
+        '<button type="button" class="btn btn-ghost btn-block" data-close="checkoutOverlay">장바구니로 돌아가기</button>';
     } else {
       noticeHTML = '<div class="checkout-notice demo">' +
-        '<h3>🛠 아직 스마트스토어가 연결되지 않았어요</h3>' +
-        "<p>지금은 샘플 상품·데모 가격으로 구성된 데모 쇼핑몰이라 실제 결제가 진행되지 않아요. 판매자가 스마트스토어 상품 주소를 연결하면 이 화면에서 바로 스마트스토어 결제 페이지로 이동할 수 있어요.</p>" +
+        '<h3>🛠 아직 상품별 스마트스토어 주소가 연결되지 않았어요</h3>' +
+        "<p>지금은 샘플 상품·데모 가격으로 구성된 데모 쇼핑몰이라 실제 결제가 진행되지 않아요. 상품 1개 이상 등록 후 <code>" + esc(storeUrlText()) + "</code> 주소가 활성화됩니다. 실제 상품별 URL이 생기면 <code>products.js</code>에 넣어 주세요.</p>" +
         "<ol>" +
-          "<li>사업자등록 후 스마트스토어에 상품을 등록해요.</li>" +
+          "<li>네이버 스마트스토어(hsm1004)에 상품을 등록해요.</li>" +
           "<li>products.js의 storeUrl에 상품 주소를 붙여넣어요.</li>" +
           "<li>다시 배포하면 ‘스마트스토어에서 구매하기’ 버튼이 실제 결제 페이지로 연결돼요.</li>" +
         "</ol>" +
         '<p class="notice-small">※ 표시된 가격은 모두 샘플(데모) 가격이며 실제 시세와 다를 수 있어요.</p>' +
         "</div>";
-      actionsHTML = '<button type="button" class="btn btn-primary btn-block" data-close="checkoutOverlay">확인</button>' +
+      actionsHTML = storeLinkHTML("행쇼매 스마트스토어 바로가기", "btn btn-primary btn-block") +
+        '<button type="button" class="btn btn-ghost btn-block" data-close="checkoutOverlay">확인</button>' +
         '<button type="button" class="btn btn-ghost btn-block" data-close="checkoutOverlay" data-scroll-shop>쇼핑 계속하기</button>';
     }
 
@@ -1010,6 +1023,9 @@
   function applyConfig() {
     $$("[data-brand-name]").forEach(function (el) { if (CFG.brandName) el.textContent = CFG.brandName; });
     $$("[data-brand-en]").forEach(function (el) { if (CFG.brandEn) el.textContent = CFG.brandEn; });
+    if (/^https?:\/\//i.test(STORE_URL)) {
+      $$("[data-store-link]").forEach(function (el) { el.setAttribute("href", STORE_URL); });
+    }
     var note = $("#heroNote");
     if (note && !DEMO) note.hidden = true;
   }
